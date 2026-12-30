@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<body>
+  <div class="config">
+    <label>Fill this out to map controller inputs, clicking "Finalize" will download the file to the controller, the size is 6 Bytes</label>
+    <br><br>
+    <div id="ctrl_up">
+      <label>Controller up:</label>
+      <select id="up"></select>
+    </div>
+    <div id="ctrl_down">
+      <label>Controller down:</label>
+      <select id="down"></select>
+    </div>
+    <div id="ctrl_left">
+      <label>Controller left:</label>
+      <select id="left"></select>
+    </div>
+    <div id="ctrl_right">
+      <label>Controller right:</label>
+      <select id="right"></select>
+    </div>
+    <div id="ctrl_click">
+      <label>Controller click:</label>
+      <select id="click"></select>
+    </div>
+    <label id="f"></label>
+    <br>
+    <button id="butt" onclick=show()>Finalize</button>
+    <br>
+    <label id="f"></label>
+  </div>
+  <script>
+    const up = document.getElementById("up");
+    const down = document.getElementById("down");
+    const left = document.getElementById("left");
+    const right = document.getElementById("right");
+    const click = document.getElementById("click");
+    const l = document.getElementById("f");
+    var str;
+    for (let code = 97; code <= 122; code++) {
+      const ch = String.fromCharCode(code);
+      up.add(new Option(ch, ch));
+      down.add(new Option(ch, ch));
+      left.add(new Option(ch, ch));
+      right.add(new Option(ch, ch));
+      click.add(new Option(ch, ch));
+    }
+
+    function show()
+    {
+      // preview the config text and then make the config file, 6 Bytes
+      str = "c" + up.value + down.value + left.value + right.value + click.value;
+      f.textContent = str;
+      const blob = new Blob([str], { type: 'application/octet-stream'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'config'; 
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      alert("Downloaded the file, now please move it to the microcontroller to be able to use it.");
+    }
+</script>
+</body>
